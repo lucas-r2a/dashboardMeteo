@@ -1,0 +1,244 @@
+.app {
+  min-height: 100vh;
+  transition: 0.5s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+
+.sunny {
+  background: radial-gradient(circle at top, #87ceeb, #fef9c3);
+  position: relative;
+  overflow: hidden;
+}
+
+.sunny::before {
+  content: "";
+  position: absolute;
+  top: 80px;
+  right: 80px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #ffd700, #ffae00);
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(255, 200, 0, 0.8);
+  animation: sunPulse 3s infinite ease-in-out;
+  z-index: 0;
+}
+
+
+.sunny::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.4), transparent);
+  opacity: 0.6;
+}
+
+
+.cloudy {
+  background: linear-gradient(to bottom, #cbd5e1, #6b7280);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.cloudy::before,
+.cloudy::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 90px;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.6;
+  filter: blur(3px);
+  animation: cloudsMove 25s linear infinite;
+  z-index: 0;
+}
+
+.cloudy::before {
+  top: 60px;
+  left: -250px;
+}
+
+.cloudy::after {
+  top: 140px;
+  left: -350px;
+  animation-delay: 6s;
+}
+
+
+.fog {
+  background: linear-gradient(to bottom, #9ca3af, #4b5563);
+  position: relative;
+  overflow: hidden;
+}
+
+.fog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+}
+
+
+
+.rain {
+  background: linear-gradient(to bottom, #0f172a, #1e293b);
+  color: aliceblue;
+}
+
+.rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.rain-layer::before,
+.rain-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rain-layer::before {
+  background-image:
+    radial-gradient(2px 8px at 10% 10%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 8px at 30% 30%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 8px at 50% 50%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 8px at 70% 70%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 8px at 90% 20%, rgba(255,255,255,0.4), transparent);
+
+  animation: rainFast 0.6s linear infinite;
+}
+
+/* pluie épaisse */
+.rain-layer::after {
+  background-image:
+    radial-gradient(3px 12px at 20% 20%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(3px 12px at 60% 60%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(3px 12px at 80% 40%, rgba(255,255,255,0.5), transparent);
+
+  animation: rainSlow 1.2s linear infinite;
+}
+
+
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(to bottom, #e2e8f0, #94a3b8);
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+
+
+.storm {
+  background: radial-gradient(circle at top, #111827, #0b0f1a);
+  position: relative;
+  overflow: hidden;
+}
+
+.lightning-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lightning-background::before,
+.lightning-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  mix-blend-mode: overlay;
+}
+
+.lightning-background::before {
+  animation: lightningFlash 6s infinite;
+}
+
+.lightning-background::after {
+  animation: lightningFlash 8s infinite 2.5s;
+}
+
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes cloudsMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120vw); }
+}
+
+@keyframes rainFast {
+  from { transform: translateY(-100%) rotate(10deg); }
+  to { transform: translateY(100%) rotate(10deg); }
+}
+
+@keyframes rainSlow {
+  from { transform: translateY(-100%) rotate(10deg); }
+  to { transform: translateY(100%) rotate(10deg); }
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px) translateX(0); opacity: 1; }
+  100% { transform: translateY(100vh) translateX(50px); opacity: 0; }
+}
+
+@keyframes lightningFlash {
+  0%, 100% { opacity: 0; }
+  2% { opacity: 0.9; }
+  4% { opacity: 0; }
+  11% { opacity: 1; }
+  12% { opacity: 0; }
+}
+
+
+ul {
+  background-color: transparent !important;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.list-row {
+  margin-bottom: 6px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+}
